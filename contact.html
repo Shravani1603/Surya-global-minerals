@@ -1,1 +1,72 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | Surya Global Minerals</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body><div id="site-header"></div><main><section class="page-hero"><div class="container"><p class="eyebrow">GET IN TOUCH</p><h1>Let's discuss your requirements.</h1><p>Send a product enquiry or contact us directly on WhatsApp.</p></div></section><section class="section container contact-layout"><div><p class="eyebrow">SEND AN ENQUIRY</p><h2>How can we help?</h2><form id="enquiry-form" class="contact-form" action="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID" method="POST"><label>Your name<input name="name" required autocomplete="name"></label><label>Email address<input type="email" name="email" required autocomplete="email"></label><label>Company (optional)<input name="company"></label><label>Product / material required<input name="product" placeholder="e.g. rough stone, mineral sample"></label><label>Message<textarea name="message" rows="5" required placeholder="Tell us about the material, quantity and destination you need."></textarea></label><button class="btn btn-gold" type="submit">Send enquiry →</button><p class="form-hint" id="form-hint">Connect a Formspree form ID in js/config.js before publishing this form.</p></form></div><aside class="contact-card"><p class="eyebrow">DIRECT CONTACT</p><h2>Prefer WhatsApp?</h2><p>Send us your product requirements and our team can discuss the details with you.</p><a class="btn btn-dark" id="contact-whatsapp" href="#">Chat on WhatsApp ↗</a><p class="small-note">Replace the sample WhatsApp number in <code>js/config.js</code>.</p></aside></section></main><div id="site-footer"></div><script src="js/config.js"></script><script src="js/site.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact | Surya Global Minerals</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h1>Let's discuss your requirements.</h1>
+        <p>Send a product enquiry or contact us directly on WhatsApp.</p>
+      </div>
+    </section>
+    <section class="section container contact-layout">
+      <div>
+        <p class="eyebrow">SEND AN ENQUIRY</p>
+        <h2>How can we help?</h2>
+        <form id="enquiry-form" class="contact-form">
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <label>Email address<input type="email" name="email" required autocomplete="email"></label>
+          <label>Phone number<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Company (optional)<input name="company"></label>
+          <label>Product / material required<input name="product" placeholder="e.g. rough stone, mineral sample"></label>
+          <label>Message<textarea name="message" rows="5" required placeholder="Tell us about the material, quantity and destination you need."></textarea></label>
+          <button class="btn btn-gold" type="submit">Send enquiry →</button>
+        </form>
+      </div>
+      <aside class="contact-card">
+        <p class="eyebrow">DIRECT CONTACT</p>
+        <h2>Prefer WhatsApp?</h2>
+        <p>Send us your product requirements and our team can discuss the details with you.</p>
+        <a class="btn btn-dark" id="contact-whatsapp" href="#">Chat on WhatsApp ↗</a>
+      </aside>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    // Your number: 91 + your 10 digits
+    const WHATSAPP_NUMBER = "919185153648";
+    document.getElementById("contact-whatsapp").href =
+      "https://api.whatsapp.com/send?phone=" + WHATSAPP_NUMBER;
+
+    document.getElementById("enquiry-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const form = e.target;
+      const d = Object.fromEntries(new FormData(form));
+      d.message = `Company: ${d.company || "-"}\nProduct: ${d.product || "-"}\n\n${d.message}`;
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(d)
+        });
+        if (!res.ok) throw new Error();
+        form.reset();
+        alert("Thank you! Your enquiry has been sent.");
+      } catch {
+        alert("Sorry, something went wrong. Please contact us on WhatsApp.");
+      }
+    }, true);
+  </script>
+</body>
+</html>
